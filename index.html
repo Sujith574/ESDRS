@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Employee Self-Development Record System - A smart HR management system to track employee learning, certifications, and self-development records." />
+  <title>ESDRS | Employee Self-Development Record System</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="light-mode" id="body">
+
+  <!-- ===================== LOADING SCREEN ===================== -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loader-wrapper">
+      <div class="loader-ring"></div>
+      <div class="loader-logo">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <p class="loader-text">Loading ESDRS...</p>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <i class="fas fa-user-graduate nav-logo-icon"></i>
+      <span class="brand-text">ESDRS</span>
+    </div>
+
+    <!-- Hamburger Menu -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active" data-section="home"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="#dashboard" class="nav-link" data-section="dashboard"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+      <li><a href="#about" class="nav-link" data-section="about"><i class="fas fa-info-circle"></i> About</a></li>
+      <li><a href="#features" class="nav-link" data-section="features"><i class="fas fa-star"></i> Features</a></li>
+      <li><a href="#addEmployee" class="nav-link" data-section="addEmployee"><i class="fas fa-user-plus"></i> Add Employee</a></li>
+      <li><a href="#records" class="nav-link" data-section="records"><i class="fas fa-book"></i> Records</a></li>
+      <li><a href="#employees" class="nav-link" data-section="employees"><i class="fas fa-users"></i> Employees</a></li>
+      <li><a href="#oop" class="nav-link" data-section="oop"><i class="fas fa-code"></i> OOP</a></li>
+      <li><a href="#viva" class="nav-link" data-section="viva"><i class="fas fa-question-circle"></i> Viva</a></li>
+      <li><a href="#contact" class="nav-link" data-section="contact"><i class="fas fa-envelope"></i> Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <!-- Live Clock -->
+      <div class="live-clock" id="liveClock">
+        <i class="fas fa-clock"></i>
+        <span id="clockTime">00:00:00</span>
+      </div>
+      <!-- Dark Mode Toggle -->
+      <button id="darkModeToggle" class="dark-mode-btn" aria-label="Toggle dark mode">
+        <i class="fas fa-moon" id="darkModeIcon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main>
+
+    <!-- ===================== HOME / HERO ===================== -->
+    <section id="home" class="section hero-section">
+      <div class="hero-content animate-fade-in">
+        <div class="hero-badge"><i class="fas fa-shield-alt"></i> HR Management System v2.0</div>
+        <h1 class="hero-title">Employee Self-Development<br/><span class="highlight">Record System</span></h1>
+        <p class="hero-subtitle">
+          A smart system to manage employee information, learning progress,
+          certifications, and self-development records — all in one place.
+        </p>
+        <div class="hero-buttons">
+          <a href="#addEmployee" class="btn btn-primary btn-lg">
+            <i class="fas fa-user-plus"></i> Add Employee
+          </a>
+          <a href="#employees" class="btn btn-outline btn-lg">
+            <i class="fas fa-eye"></i> View Records
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="stat-number" id="heroTotalEmp">0</span>
+            <span class="stat-label">Employees</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-number" id="heroCourses">0</span>
+            <span class="stat-label">Courses</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-number" id="heroCerts">0</span>
+            <span class="stat-label">Certifications</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-illustration animate-slide-up">
+        <div class="illustration-card">
+          <div class="illu-circle illu-circle-1"></div>
+          <div class="illu-circle illu-circle-2"></div>
+          <div class="illu-circle illu-circle-3"></div>
+          <div class="illu-icon-wrap">
+            <i class="fas fa-users illu-icon"></i>
+            <div class="illu-floating-cards">
+              <div class="float-card fc1"><i class="fas fa-graduation-cap"></i> Learning</div>
+              <div class="float-card fc2"><i class="fas fa-certificate"></i> Certified</div>
+              <div class="float-card fc3"><i class="fas fa-chart-line"></i> Progress</div>
+              <div class="float-card fc4"><i class="fas fa-award"></i> Achievement</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section id="dashboard" class="section dashboard-section">
+      <div class="section-header animate-fade-in">
+        <span class="section-tag"><i class="fas fa-chart-bar"></i> Analytics</span>
+        <h2 class="section-title">Dashboard Overview</h2>
+        <p class="section-sub">Real-time statistics and performance insights</p>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="stats-grid animate-fade-in">
+        <div class="stat-card stat-blue">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <div class="stat-info">
+            <h3 id="statTotalEmp">0</h3>
+            <p>Total Employees</p>
+          </div>
+          <div class="stat-bg-icon"><i class="fas fa-users"></i></div>
+        </div>
+        <div class="stat-card stat-green">
+          <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+          <div class="stat-info">
+            <h3 id="statCourses">0</h3>
+            <p>Courses Completed</p>
+          </div>
+          <div class="stat-bg-icon"><i class="fas fa-book-open"></i></div>
+        </div>
+        <div class="stat-card stat-orange">
+          <div class="stat-icon"><i class="fas fa-certificate"></i></div>
+          <div class="stat-info">
+            <h3 id="statCerts">0</h3>
+            <p>Certifications</p>
+          </div>
+          <div class="stat-bg-icon"><i class="fas fa-certificate"></i></div>
+        </div>
+        <div class="stat-card stat-purple">
+          <div class="stat-icon"><i class="fas fa-clock"></i></div>
+          <div class="stat-info">
+            <h3 id="statHours">0</h3>
+            <p>Training Hours</p>
+          </div>
+          <div class="stat-bg-icon"><i class="fas fa-clock"></i></div>
+        </div>
+        <div class="stat-card stat-teal">
+          <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+          <div class="stat-info">
+            <h3 id="statAvgProgress">0%</h3>
+            <p>Average Progress</p>
+          </div>
+          <div class="stat-bg-icon"><i class="fas fa-percentage"></i></div>
+        </div>
+      </div>
+
+      <!-- Progress Bars -->
+      <div class="progress-section animate-fade-in">
+        <h3 class="sub-section-title"><i class="fas fa-chart-line"></i> Department Performance</h3>
+        <div id="deptProgressBars" class="progress-bars-wrap">
+          <p class="empty-state-inline">Add employees to see department stats.</p>
+        </div>
+      </div>
+
+      <!-- Workflow -->
+      <div class="workflow-section animate-fade-in">
+        <h3 class="sub-section-title"><i class="fas fa-project-diagram"></i> Project Workflow</h3>
+        <div class="workflow-steps">
+          <div class="workflow-step">
+            <div class="ws-icon"><i class="fas fa-user-plus"></i></div>
+            <p>Employee Registration</p>
+          </div>
+          <div class="workflow-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="workflow-step">
+            <div class="ws-icon"><i class="fas fa-database"></i></div>
+            <p>Details Stored</p>
+          </div>
+          <div class="workflow-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="workflow-step">
+            <div class="ws-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+            <p>Training Assigned</p>
+          </div>
+          <div class="workflow-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="workflow-step">
+            <div class="ws-icon"><i class="fas fa-brain"></i></div>
+            <p>Skill Development</p>
+          </div>
+          <div class="workflow-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="workflow-step">
+            <div class="ws-icon"><i class="fas fa-certificate"></i></div>
+            <p>Certification</p>
+          </div>
+          <div class="workflow-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="workflow-step">
+            <div class="ws-icon"><i class="fas fa-chart-line"></i></div>
+            <p>Performance Improved</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="section about-section">
+      <div class="section-header animate-fade-in">
+        <span class="section-tag"><i class="fas fa-info-circle"></i> About</span>
+        <h2 class="section-title">About This Project</h2>
+        <p class="section-sub">Understanding the purpose, problem, and solution</p>
+      </div>
+
+      <div class="about-grid animate-fade-in">
+        <div class="about-card">
+          <div class="about-card-icon"><i class="fas fa-project-diagram"></i></div>
+          <h3>Project Overview</h3>
+          <p>
+            The Employee Self-Development Record System (ESDRS) is a web-based
+            HR tool designed to help organizations track their employees'
+            learning journeys, skill development, certifications, and training
+            progress — all without requiring a server or database.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <div class="about-card-icon"><i class="fas fa-bullseye"></i></div>
+          <h3>Objectives</h3>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> Digitize employee development records</li>
+            <li><i class="fas fa-check-circle"></i> Provide a centralized learning tracker</li>
+            <li><i class="fas fa-check-circle"></i> Monitor certification and skill progress</li>
+            <li><i class="fas fa-check-circle"></i> Generate dashboard insights</li>
+            <li><i class="fas fa-check-circle"></i> Support HR decision-making</li>
+          </ul>
+        </div>
+
+        <div class="about-card">
+          <div class="about-card-icon"><i class="fas fa-exclamation-triangle"></i></div>
+          <h3>Problem Statement</h3>
+          <p>
+            Many organizations struggle to maintain accurate records of employee
+            training, skill gaps, and development milestones. Manual processes
+            using spreadsheets are error-prone, hard to search, and lack visual
+            reporting. There is a need for a simple digital solution accessible
+            to any organization regardless of technical infrastructure.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <div class="about-card-icon"><i class="fas fa-lightbulb"></i></div>
+          <h3>Our Solution</h3>
+          <p>
+            ESDRS provides a fully client-side, browser-based solution using
+            HTML, CSS, and JavaScript. It uses <strong>Local Storage</strong>
+            to persist all data, requires no internet after initial load, runs
+            on any modern browser, and is easily understood and customized even
+            by beginner developers.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <div class="about-card-icon"><i class="fas fa-thumbs-up"></i></div>
+          <h3>Advantages</h3>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> No server required — runs locally</li>
+            <li><i class="fas fa-check-circle"></i> Data persisted via Local Storage</li>
+            <li><i class="fas fa-check-circle"></i> Fast and lightweight</li>
+            <li><i class="fas fa-check-circle"></i> Fully responsive design</li>
+            <li><i class="fas fa-check-circle"></i> Beginner-friendly codebase</li>
+            <li><i class="fas fa-check-circle"></i> OOP principles applied</li>
+          </ul>
+        </div>
+
+        <div class="about-card">
+          <div class="about-card-icon"><i class="fas fa-code"></i></div>
+          <h3>Technologies Used</h3>
+          <div class="tech-badges">
+            <span class="tech-badge"><i class="fab fa-html5"></i> HTML5</span>
+            <span class="tech-badge"><i class="fab fa-css3-alt"></i> CSS3</span>
+            <span class="tech-badge"><i class="fab fa-js"></i> JavaScript</span>
+            <span class="tech-badge"><i class="fas fa-database"></i> Local Storage</span>
+            <span class="tech-badge"><i class="fas fa-mobile-alt"></i> Responsive</span>
+            <span class="tech-badge"><i class="fas fa-palette"></i> Animations</span>
+          </div>
+        </div>
+
+        <div class="about-card about-card-wide">
+          <div class="about-card-icon"><i class="fas fa-trophy"></i></div>
+          <h3>Expected Outcomes</h3>
+          <p>
+            Organizations using ESDRS can expect improved visibility into
+            employee development, reduced administrative overhead, faster
+            identification of skill gaps, better tracking of training ROI, and
+            a more engaged workforce motivated by visible progress metrics.
+            The system also serves as an educational demonstration of how OOP
+            principles are applied in real-world web applications.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURES ===================== -->
+    <section id="features" class="section features-section">
+      <div class="section-header animate-fade-in">
+        <span class="section-tag"><i class="fas fa-star"></i> Features</span>
+        <h2 class="section-title">System Features</h2>
+        <p class="section-sub">Everything you need to manage employee development</p>
+      </div>
+
+      <div class="features-grid animate-fade-in">
+        <div class="feature-card">
+          <div class="feature-icon fc-blue"><i class="fas fa-users"></i></div>
+          <h3>Employee Management</h3>
+          <p>Add, edit, delete, and search employee records with full profile management and real-time data persistence.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fc-green"><i class="fas fa-chalkboard-teacher"></i></div>
+          <h3>Training Records</h3>
+          <p>Log training sessions, assign courses, track training hours, and manage completion dates for each employee.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fc-orange"><i class="fas fa-brain"></i></div>
+          <h3>Skill Development</h3>
+          <p>Record and track individual skill development journeys with progress visualization and skill tagging.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fc-purple"><i class="fas fa-certificate"></i></div>
+          <h3>Certifications</h3>
+          <p>Maintain certification records, completion dates, and certification status for each employee profile.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fc-teal"><i class="fas fa-chart-line"></i></div>
+          <h3>Performance Tracking</h3>
+          <p>Monitor employee performance through progress percentages, animated bars, and department-level dashboards.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fc-pink"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Learning Progress</h3>
+          <p>Visualize learning milestones with animated progress bars showing course completion percentages.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fc-indigo"><i class="fas fa-file-alt"></i></div>
+          <h3>Record Management</h3>
+          <p>Full CRUD operations for both employee profiles and development records with instant Local Storage sync.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fc-red"><i class="fas fa-search"></i></div>
+          <h3>Smart Search</h3>
+          <p>Search employees by name, department, or skill with real-time filtering and highlighted results.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ADD EMPLOYEE ===================== -->
+    <section id="addEmployee" class="section form-section">
+      <div class="section-header animate-fade-in">
+        <span class="section-tag"><i class="fas fa-user-plus"></i> Registration</span>
+        <h2 class="section-title">Add New Employee</h2>
+        <p class="section-sub">Fill in the form below to register a new employee</p>
+      </div>
+
+      <div class="form-container animate-fade-in">
+        <form id="employeeForm" novalidate>
+          <input type="hidden" id="editEmployeeId" value="" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="empId"><i class="fas fa-id-badge"></i> Employee ID *</label>
+              <input type="text" id="empId" placeholder="e.g. EMP001" required />
+              <span class="field-error" id="empIdError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="empName"><i class="fas fa-user"></i> Employee Name *</label>
+              <input type="text" id="empName" placeholder="Full name" required />
+              <span class="field-error" id="empNameError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="empDept"><i class="fas fa-building"></i> Department *</label>
+              <select id="empDept" required>
+                <option value="">-- Select Department --</option>
+                <option>IT</option>
+                <option>HR</option>
+                <option>Finance</option>
+                <option>Marketing</option>
+                <option>Operations</option>
+                <option>Sales</option>
+                <option>Administration</option>
+                <option>R&amp;D</option>
+              </select>
+              <span class="field-error" id="empDeptError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="empDesig"><i class="fas fa-briefcase"></i> Designation *</label>
+              <input type="text" id="empDesig" placeholder="e.g. Software Engineer" required />
+              <span class="field-error" id="empDesigError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="empEmail"><i class="fas fa-envelope"></i> Email Address *</label>
+              <input type="email" id="empEmail" placeholder="email@company.com" required />
+              <span class="field-error" id="empEmailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="empPhone"><i class="fas fa-phone"></i> Phone Number *</label>
+              <input type="tel" id="empPhone" placeholder="e.g. 9876543210" required />
+              <span class="field-error" id="empPhoneError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="empJoining"><i class="fas fa-calendar-alt"></i> Joining Date *</label>
+              <input type="date" id="empJoining" required />
+              <span class="field-error" id="empJoiningError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="empStatus"><i class="fas fa-toggle-on"></i> Status</label>
+              <select id="empStatus">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+                <option value="On Leave">On Leave</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="empSubmitBtn">
+              <i class="fas fa-save"></i> <span id="empBtnText">Save Employee</span>
+            </button>
+            <button type="button" class="btn btn-outline" id="empCancelBtn" style="display:none;">
+              <i class="fas fa-times"></i> Cancel Edit
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="document.getElementById('employeeForm').reset()">
+              <i class="fas fa-undo"></i> Reset
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== SELF-DEVELOPMENT RECORD FORM ===================== -->
+    <section id="records" class="section form-section">
+      <div class="section-header animate-fade-in">
+        <span class="section-tag"><i class="fas fa-book-open"></i> Development</span>
+        <h2 class="section-title">Self-Development Record</h2>
+        <p class="section-sub">Log employee training, skills, and certifications</p>
+      </div>
+
+      <div class="form-container animate-fade-in">
+        <form id="devRecordForm" novalidate>
+          <input type="hidden" id="editRecordId" value="" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="recEmpName"><i class="fas fa-user"></i> Employee Name *</label>
+              <select id="recEmpName" required>
+                <option value="">-- Select Employee --</option>
+              </select>
+              <span class="field-error" id="recEmpNameError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="recCourse"><i class="fas fa-book"></i> Course Name *</label>
+              <input type="text" id="recCourse" placeholder="e.g. Advanced JavaScript" required />
+              <span class="field-error" id="recCourseError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="recSkill"><i class="fas fa-brain"></i> Skill *</label>
+              <input type="text" id="recSkill" placeholder="e.g. Web Development" required />
+              <span class="field-error" id="recSkillError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="recCert"><i class="fas fa-certificate"></i> Certification</label>
+              <input type="text" id="recCert" placeholder="e.g. AWS Certified Developer" />
+            </div>
+
+            <div class="form-group">
+              <label for="recHours"><i class="fas fa-clock"></i> Training Hours *</label>
+              <input type="number" id="recHours" placeholder="e.g. 40" min="1" max="10000" required />
+              <span class="field-error" id="recHoursError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="recCompletion"><i class="fas fa-calendar-check"></i> Completion Date *</label>
+              <input type="date" id="recCompletion" required />
+              <span class="field-error" id="recCompletionError"></span>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="recProgress"><i class="fas fa-percentage"></i> Progress: <span id="progressValue">0</span>%</label>
+              <input type="range" id="recProgress" min="0" max="100" value="0" class="progress-slider" />
+              <div class="slider-preview">
+                <div class="slider-bar" id="sliderBar"></div>
+              </div>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="recRemarks"><i class="fas fa-comment"></i> Remarks</label>
+              <textarea id="recRemarks" rows="3" placeholder="Any additional notes or observations..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="recSubmitBtn">
+              <i class="fas fa-save"></i> <span id="recBtnText">Save Record</span>
+            </button>
+            <button type="button" class="btn btn-outline" id="recCancelBtn" style="display:none;">
+              <i class="fas fa-times"></i> Cancel Edit
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="document.getElementById('devRecordForm').reset(); resetSlider();">
+              <i class="fas fa-undo"></i> Reset
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== EMPLOYEE TABLE ===================== -->
+    <section id="employees" class="section table-section">
+      <div class="section-header animate-fade-in">
+        <span class="section-tag"><i class="fas fa-users"></i> Directory</span>
+        <h2 class="section-title">Employee Directory</h2>
+        <p class="section-sub">All registered employees and their details</p>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-wrap animate-fade-in">
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="empSearch" placeholder="Search by name, department or skill..." />
+          <button class="clear-search" id="clearEmpSearch" title="Clear search">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="search-filters">
+          <select id="filterDept" class="filter-select">
+            <option value="">All Departments</option>
+            <option>IT</option>
+            <option>HR</option>
+            <option>Finance</option>
+            <option>Marketing</option>
+            <option>Operations</option>
+            <option>Sales</option>
+            <option>Administration</option>
+            <option>R&amp;D</option>
+          </select>
+          <select id="filterStatus" class="filter-select">
+            <option value="">All Status</option>
+            <option>Active</option>
+            <option>Inactive</option>
+            <option>On Leave</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Employee Table -->
+      <div class="table-wrapper animate-fade-in">
+        <table class="data-table" id="employeeTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Employee ID</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Designation</th>
+              <th>Email</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="employeeTableBody">
+            <!-- Filled by JavaScript -->
+          </tbody>
+        </table>
+        <div id="empEmptyState" class="empty-state">
+          <i class="fas fa-users-slash empty-icon"></i>
+          <h3>No Employees Found</h3>
+          <p>Start by adding your first employee above.</p>
+          <a href="#addEmployee" class="btn btn-primary"><i class="fas fa-user-plus"></i> Add Employee</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DEVELOPMENT RECORDS TABLE ===================== -->
+    <section id="devRecordsTable" class="section table-section">
+      <div class="section-header animate-fade-in">
+        <span class="section-tag"><i class="fas fa-book-open"></i> Records</span>
+        <h2 class="section-title">Development Records</h2>
+        <p class="section-sub">Employee training, skill, and certification logs</p>
+      </div>
+
+      <!-- Search -->
+      <div class="search-wrap animate-fade-in">
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="recSearch" placeholder="Search by employee name, course or skill..." />
+          <button class="clear-search" id="clearRecSearch" title="Clear search">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrapper animate-fade-in">
+        <table class="data-table" id="recTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Employee</th>
+              <th>Course</th>
+              <th>Skill</th>
+              <th>Certification</th>
+              <th>Hours</th>
+              <th>Progress</th>
+              <th>Completion</th>
+              <th>Remarks</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="recTableBody">
+            <!-- Filled by JavaScript -->
+          </tbody>
+        </table>
+        <div id="recEmptyState" class="empty-state">
+          <i class="fas fa-folder-open empty-icon"></i>
+          <h3>No Records Found</h3>
+          <p>Add development records to see them here.</p>
+          <a href="#records" class="btn btn-primary"><i class="fas fa-plus"></i> Add Record</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== OOP CONCEPTS ===================== -->
+    <section id="oop" class="section oop-section">
+      <div class="section-header animate-fade-in">
+        <span class="section-tag"><i class="fas fa-code"></i> Programming</span>
+        <h2 class="section-title">OOP Concepts Used</h2>
+        <p class="section-sub">How Object-Oriented Programming is applied in this project</p>
+      </div>
+
+      <div class="oop-grid animate-fade-in">
+        <div class="oop-card">
+          <div class="oop-icon oop-blue"><i class="fas fa-cube"></i></div>
+          <h3>Class</h3>
+          <p>
+            <code>Employee</code> and <code>DevelopmentRecord</code> are defined
+            as JavaScript classes — blueprints for creating structured data objects
+            with properties and methods.
+          </p>
+          <div class="oop-code">
+<pre><code>class Employee {
+  constructor(id, name, dept) {
+    this.id   = id;
+    this.name = name;
+    this.dept = dept;
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="oop-card">
+          <div class="oop-icon oop-green"><i class="fas fa-clone"></i></div>
+          <h3>Object</h3>
+          <p>
+            Each employee added through the form becomes an <strong>instance</strong>
+            (object) of the <code>Employee</code> class, with its own unique set
+            of property values.
+          </p>
+          <div class="oop-code">
+<pre><code>const emp = new Employee(
+  "EMP001",
+  "John Doe",
+  "IT"
+);
+// emp is an object</code></pre>
+          </div>
+        </div>
+
+        <div class="oop-card">
+          <div class="oop-icon oop-orange"><i class="fas fa-lock"></i></div>
+          <h3>Encapsulation</h3>
+          <p>
+            Data and methods are bundled together inside classes. Methods like
+            <code>save()</code> and <code>validate()</code> operate only on their
+            own class data, hiding internal logic from outside code.
+          </p>
+          <div class="oop-code">
+<pre><code>class Employee {
+  // Data + method together
+  getProfile() {
+    return `${this.name}
+     - ${this.dept}`;
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="oop-card">
+          <div class="oop-icon oop-purple"><i class="fas fa-sitemap"></i></div>
+          <h3>Inheritance</h3>
+          <p>
+            <code>DevelopmentRecord</code> extends a base <code>Record</code>
+            class, inheriting common properties like <code>id</code> and
+            <code>createdAt</code> while adding its own development-specific fields.
+          </p>
+          <div class="oop-code">
+<pre><code>class Record {
+  constructor() {
+    this.createdAt = Date.now();
+  }
+}
+class DevRecord extends Record {
+  constructor(course) {
+    super(); // inherits
+    this.course = course;
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="oop-card">
+          <div class="oop-icon oop-teal"><i class="fas fa-random"></i></div>
+          <h3>Polymorphism</h3>
+          <p>
+            The <code>toString()</code> method is overridden differently in
+            <code>Employee</code> and <code>DevelopmentRecord</code>, showing the
+            same method name behaving differently based on the object type.
+          </p>
+          <div class="oop-code">
+<pre><code>class Employee {
+  toString() {
+    return `Emp: ${this.name}`;
+  }
+}
+class DevRecord {
+  toString() {
+    return `Course: ${this.course}`;
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VIVA QUESTIONS ===================== -->
+    <section id="viva" class="section viva-section">
+      <div class="section-header animate-fade-in">
+        <span class="section-tag"><i class="fas fa-question-circle"></i> Viva Prep</span>
+        <h2 class="section-title">Possible Viva Questions</h2>
+        <p class="section-sub">Be prepared — click each question to reveal the answer</p>
+      </div>
+
+      <div class="viva-grid animate-fade-in">
+
+        <div class="viva-card" onclick="toggleViva(this)">
+          <div class="viva-q">
+            <i class="fas fa-chevron-right viva-arrow"></i>
+            <span>Q1. What is this project about?</span>
+          </div>
+          <div class="viva-a">
+            This project is the <strong>Employee Self-Development Record System (ESDRS)</strong>,
+            a web-based HR management tool that allows organizations to register employees,
+            log their training courses, track skills, record certifications, and monitor
+            learning progress — all stored in the browser's Local Storage without any backend.
+          </div>
+        </div>
+
+        <div class="viva-card" onclick="toggleViva(this)">
+          <div class="viva-q">
+            <i class="fas fa-chevron-right viva-arrow"></i>
+            <span>Q2. Why did you build this project?</span>
+          </div>
+          <div class="viva-a">
+            We built ESDRS to solve the problem of manual record-keeping in organizations.
+            Many HR departments use spreadsheets that are hard to maintain and lack visual
+            reporting. ESDRS digitizes this process, provides a dashboard, and is
+            accessible without any server infrastructure — making it ideal for small
+            organizations and educational demonstrations.
+          </div>
+        </div>
+
+        <div class="viva-card" onclick="toggleViva(this)">
+          <div class="viva-q">
+            <i class="fas fa-chevron-right viva-arrow"></i>
+            <span>Q3. Which OOP concepts are used and where?</span>
+          </div>
+          <div class="viva-a">
+            <strong>Class</strong>: <code>Employee</code> and <code>DevelopmentRecord</code> classes.<br/>
+            <strong>Object</strong>: Each saved employee is an instance of the class.<br/>
+            <strong>Encapsulation</strong>: Methods like <code>save()</code> and <code>validate()</code> are inside classes.<br/>
+            <strong>Inheritance</strong>: <code>DevelopmentRecord</code> extends a base <code>Record</code> class.<br/>
+            <strong>Polymorphism</strong>: <code>toString()</code> behaves differently per class.
+          </div>
+        </div>
+
+        <div class="viva-card" onclick="toggleViva(this)">
+          <div class="viva-q">
+            <i class="fas fa-chevron-right viva-arrow"></i>
+            <span>Q4. How is encapsulation applied in this project?</span>
+          </div>
+          <div class="viva-a">
+            Encapsulation is applied by bundling data (properties like <code>name</code>,
+            <code>department</code>, <code>course</code>) and the methods that operate on
+            that data (like <code>getProfile()</code>, <code>toString()</code>) within the
+            same class. External code only calls class methods — it does not directly
+            manipulate internal data, ensuring data integrity and code modularity.
+          </div>
+        </div>
+
+        <div class="viva-card" onclick="toggleViva(this)">
+          <div class="viva-q">
+            <i class="fas fa-chevron-right viva-arrow"></i>
+            <span>Q5. Why did you use Local Storage instead of a database?</span>
+          </div>
+          <div class="viva-a">
+            Local Storage was chosen because:<br/>
+            • No server or database setup is required<br/>
+            • Data is stored directly in the user's browser<br/>
+            • It is simple to use — just <code>setItem()</code> and <code>getItem()</code><br/>
+            • Sufficient for demonstrating the concept at a project/college level<br/>
+            • In future, this can be upgraded to a real database (MongoDB, MySQL)
+          </div>
+        </div>
+
+        <div class="viva-card" onclick="toggleViva(this)">
+          <div class="viva-q">
+            <i class="fas fa-chevron-right viva-arrow"></i>
+            <span>Q6. What technologies did you use?</span>
+          </div>
+          <div class="viva-a">
+            <strong>HTML5</strong>: For the structure and content of the webpage.<br/>
+            <strong>CSS3</strong>: For styling, animations, responsive layout using Flexbox and Grid.<br/>
+            <strong>Vanilla JavaScript</strong>: For all logic — OOP, CRUD, validation, Local Storage.<br/>
+            <strong>Local Storage API</strong>: For data persistence without a backend.<br/>
+            <strong>Font Awesome</strong>: For professional icons throughout the UI.
+          </div>
+        </div>
+
+        <div class="viva-card" onclick="toggleViva(this)">
+          <div class="viva-q">
+            <i class="fas fa-chevron-right viva-arrow"></i>
+            <span>Q7. How does form validation work?</span>
+          </div>
+          <div class="viva-a">
+            Form validation is handled entirely in JavaScript. Each field is validated
+            on form submit — checking for empty values, valid email format using regex,
+            phone number length, and required fields. Error messages are displayed below
+            each invalid field using <code>field-error</code> spans, and the form will
+            not submit until all validations pass.
+          </div>
+        </div>
+
+        <div class="viva-card" onclick="toggleViva(this)">
+          <div class="viva-q">
+            <i class="fas fa-chevron-right viva-arrow"></i>
+            <span>Q8. What are the future enhancements you would add?</span>
+          </div>
+          <div class="viva-a">
+            Future enhancements could include:<br/>
+            • Backend integration (Node.js + MongoDB) for multi-user support<br/>
+            • User authentication and role-based access control<br/>
+            • PDF report generation and export to Excel<br/>
+            • Email notifications for certificate expiry<br/>
+            • Analytics charts using Chart.js or D3.js<br/>
+            • Mobile app version using React Native
+          </div>
+        </div>
+
+        <div class="viva-card" onclick="toggleViva(this)">
+          <div class="viva-q">
+            <i class="fas fa-chevron-right viva-arrow"></i>
+            <span>Q9. How does the search functionality work?</span>
+          </div>
+          <div class="viva-a">
+            The search function reads all records from Local Storage and filters them
+            in real-time using JavaScript's <code>Array.filter()</code> method.
+            It checks if the search query matches the employee's name, department,
+            or skill (case-insensitive). Department and status dropdowns apply
+            additional filters. The table re-renders instantly with matching results.
+          </div>
+        </div>
+
+        <div class="viva-card" onclick="toggleViva(this)">
+          <div class="viva-q">
+            <i class="fas fa-chevron-right viva-arrow"></i>
+            <span>Q10. How is data stored and retrieved in Local Storage?</span>
+          </div>
+          <div class="viva-a">
+            Data is stored as JSON strings using <code>localStorage.setItem('key', JSON.stringify(data))</code>.
+            To retrieve, we use <code>JSON.parse(localStorage.getItem('key'))</code>.
+            This converts JavaScript objects to strings for storage and back to objects
+            for use. All CRUD operations (add, edit, delete) update the Local Storage array
+            and re-render the table.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="section contact-section">
+      <div class="section-header animate-fade-in">
+        <span class="section-tag"><i class="fas fa-envelope"></i> Contact</span>
+        <h2 class="section-title">Project Information</h2>
+        <p class="section-sub">Developer and project details</p>
+      </div>
+
+      <div class="contact-grid animate-fade-in">
+        <div class="contact-card">
+          <div class="contact-avatar">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <h3 class="contact-name">Developer</h3>
+          <div class="contact-details">
+            <div class="contact-item">
+              <i class="fas fa-user"></i>
+              <span>Student Developer</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-graduation-cap"></i>
+              <span>Computer Science &amp; Engineering</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-university"></i>
+              <span>Government Engineering College</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>developer@college.edu</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-avatar contact-avatar-blue">
+            <i class="fas fa-project-diagram"></i>
+          </div>
+          <h3 class="contact-name">Project Details</h3>
+          <div class="contact-details">
+            <div class="contact-item">
+              <i class="fas fa-file-code"></i>
+              <span>Employee Self-Development Record System</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-tags"></i>
+              <span>ESDRS v1.0</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-calendar"></i>
+              <span>Academic Year 2024–25</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-code-branch"></i>
+              <span>HTML5 · CSS3 · JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-avatar contact-avatar-green">
+            <i class="fas fa-building"></i>
+          </div>
+          <h3 class="contact-name">Department</h3>
+          <div class="contact-details">
+            <div class="contact-item">
+              <i class="fas fa-desktop"></i>
+              <span>Dept. of Computer Science</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-chalkboard-teacher"></i>
+              <span>Project Guide: Prof. [Name]</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-star"></i>
+              <span>Submitted for Viva Examination</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-award"></i>
+              <span>Final Year Project</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /main -->
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <i class="fas fa-user-graduate footer-logo"></i>
+        <span>ESDRS</span>
+      </div>
+      <p class="footer-tagline">Employee Self-Development Record System</p>
+    </div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#addEmployee">Add Employee</a>
+      <a href="#employees">Employees</a>
+      <a href="#oop">OOP</a>
+      <a href="#viva">Viva</a>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 ESDRS — Built with <i class="fas fa-heart" style="color:#e74c3c;"></i> using HTML, CSS &amp; JavaScript</p>
+      <p class="footer-tech">
+        <span><i class="fab fa-html5"></i> HTML5</span>
+        <span><i class="fab fa-css3-alt"></i> CSS3</span>
+        <span><i class="fab fa-js"></i> JavaScript</span>
+        <span><i class="fas fa-database"></i> LocalStorage</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================== EMPLOYEE PROFILE MODAL ===================== -->
+  <div id="profileModal" class="modal-overlay" onclick="closeModal('profileModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('profileModal')"><i class="fas fa-times"></i></button>
+      <div id="profileContent"><!-- Filled by JS --></div>
+    </div>
+  </div>
+
+  <!-- ===================== CONFIRM DELETE MODAL ===================== -->
+  <div id="confirmModal" class="modal-overlay" onclick="closeModal('confirmModal')">
+    <div class="modal-box confirm-box" onclick="event.stopPropagation()">
+      <div class="confirm-icon"><i class="fas fa-exclamation-triangle"></i></div>
+      <h3 id="confirmTitle">Confirm Delete</h3>
+      <p id="confirmMsg">Are you sure you want to delete this record? This cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-danger" id="confirmYes"><i class="fas fa-trash"></i> Yes, Delete</button>
+        <button class="btn btn-outline" onclick="closeModal('confirmModal')"><i class="fas fa-times"></i> Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== BACK TO TOP ===================== -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to Top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

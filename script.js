@@ -1186,3 +1186,589 @@ console.log('%c Built with HTML5 · CSS3 · Vanilla JavaScript · LocalStorage',
   'color: #475569; font-size: 12px;');
 console.log('%c OOP Concepts: Class · Object · Encapsulation · Inheritance · Polymorphism',
   'color: #1a6be8; font-size: 12px;');
+
+/* ============================================================
+   C++ & DSA VISUALIZER MODULE
+   ============================================================ */
+
+/* ---- DSA TAB SWITCHER ---- */
+function switchDSATab(tab) {
+  ['linked-list','bst','sorting','stack-queue'].forEach(function(t) {
+    var el = document.getElementById('module-' + t);
+    var btn = document.getElementById('tab-' + t);
+    if (el) el.style.display = 'none';
+    if (btn) btn.classList.remove('active');
+  });
+  var m = document.getElementById('module-' + tab);
+  var b = document.getElementById('tab-' + tab);
+  if (m) m.style.display = '';
+  if (b) b.classList.add('active');
+}
+
+/* ---- DELAY UTILITY ---- */
+function delay(ms) { return new Promise(function(r){ setTimeout(r, ms); }); }
+
+/* ---- TERMINAL HELPER ---- */
+function termLog(termId, msg, type) {
+  var t = document.getElementById(termId);
+  if (!t) return;
+  var d = document.createElement('div');
+  d.className = 'term-line' + (type ? ' term-' + type : '');
+  d.textContent = msg;
+  t.appendChild(d);
+  t.scrollTop = t.scrollHeight;
+}
+function termClear(termId) {
+  var t = document.getElementById(termId);
+  if (t) t.innerHTML = '<div class="term-line term-info">Ready.</div>';
+}
+
+/* ================================================================
+   LINKED LIST VISUALIZER
+   ================================================================ */
+var llList = [];
+
+function llRenderCanvas(highlightIdx, highlightClass) {
+  if (highlightIdx === undefined) highlightIdx = -1;
+  if (!highlightClass) highlightClass = '';
+  var canvas = document.getElementById('ll-canvas');
+  if (!canvas) return;
+  if (llList.length === 0) {
+    canvas.innerHTML = '<div class="viz-empty"><i class="fas fa-link"></i><br/>Linked list is empty.<br/>Insert a value to begin.</div>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < llList.length; i++) {
+    var cls = (i === highlightIdx) ? highlightClass : '';
+    html += '<div class="ll-node-wrap"><div class="ll-node"><div class="ll-node-box ' + cls + '">' + llList[i] + '</div><div class="ll-node-label">Node[' + i + ']</div></div><span class="ll-arrow"><i class="fas fa-long-arrow-alt-right"></i></span></div>';
+  }
+  html += '<div class="ll-null-box">NULL</div>';
+  canvas.innerHTML = html;
+}
+
+function llGetVal() {
+  var v = document.getElementById('ll-value');
+  var val = v ? v.value.trim() : '';
+  if (val === '') { showToast('Enter a value first.', 'warning'); return null; }
+  return parseInt(val, 10);
+}
+
+function llInsertFront() {
+  var val = llGetVal(); if (val === null) return;
+  llList.unshift(val);
+  llRenderCanvas(0, 'active-node');
+  termLog('ll-terminal', 'Node* node = new Node(' + val + ');', '');
+  termLog('ll-terminal', 'node->next = head; head = node;', '');
+  termLog('ll-terminal', 'Inserted ' + val + ' at front. List: ' + llList.join(' -> ') + ' -> NULL', 'success');
+  document.getElementById('ll-value').value = '';
+  setTimeout(function() { llRenderCanvas(); }, 800);
+}
+
+function llInsertEnd() {
+  var val = llGetVal(); if (val === null) return;
+  llList.push(val);
+  llRenderCanvas(llList.length - 1, 'active-node');
+  termLog('ll-terminal', 'Node* node = new Node(' + val + ');', '');
+  termLog('ll-terminal', 'temp = head; while(temp->next) temp = temp->next;', '');
+  termLog('ll-terminal', 'Inserted ' + val + ' at end. List: ' + llList.join(' -> ') + ' -> NULL', 'success');
+  document.getElementById('ll-value').value = '';
+  setTimeout(function() { llRenderCanvas(); }, 800);
+}
+
+function llDelete() {
+  var val = llGetVal(); if (val === null) return;
+  var idx = llList.indexOf(val);
+  if (idx === -1) {
+    termLog('ll-terminal', 'Node with value ' + val + ' not found.', 'error');
+    showToast('Value ' + val + ' not found.', 'error');
+    return;
+  }
+  llRenderCanvas(idx, 'delete-node');
+  termLog('ll-terminal', 'Searching for node(' + val + ')...', 'prompt');
+  termLog('ll-terminal', 'Found at index ' + idx + '. Unlinking...', '');
+  termLog('ll-terminal', 'prev->next = curr->next; delete curr;', '');
+  setTimeout(function() {
+    llList.splice(idx, 1);
+    llRenderCanvas();
+    termLog('ll-terminal', 'Deleted ' + val + '. List: ' + (llList.length ? llList.join(' -> ') + ' -> NULL' : 'NULL'), 'success');
+  }, 600);
+}
+
+async function llSearch() {
+  var val = llGetVal(); if (val === null) return;
+  termLog('ll-terminal', 'Searching for ' + val + '...', 'prompt');
+  termLog('ll-terminal', 'Node* temp = head;', '');
+  var found = false;
+  for (var i = 0; i < llList.length; i++) {
+    llRenderCanvas(i, 'active-node');
+    termLog('ll-terminal', 'temp->data = ' + llList[i] + (llList[i] === val ? ' == ' + val + ' FOUND!' : ' != ' + val), llList[i] === val ? 'output' : '');
+    await delay(500);
+    if (llList[i] === val) {
+      llRenderCanvas(i, 'found-node');
+      termLog('ll-terminal', 'Found ' + val + ' at index ' + i + '.', 'success');
+      found = true;
+      showToast('Value ' + val + ' found at index ' + i + '!', 'success');
+      setTimeout(function() { llRenderCanvas(); }, 1200);
+      break;
+    }
+  }
+  if (!found) {
+    termLog('ll-terminal', 'Value ' + val + ' not found in list.', 'error');
+    showToast('Value ' + val + ' not found.', 'error');
+    llRenderCanvas();
+  }
+}
+
+async function llTraverse() {
+  if (llList.length === 0) { showToast('List is empty.', 'warning'); return; }
+  termLog('ll-terminal', 'Traversing list...', 'prompt');
+  termLog('ll-terminal', 'Node* temp = head;', '');
+  for (var i = 0; i < llList.length; i++) {
+    llRenderCanvas(i, 'active-node');
+    termLog('ll-terminal', 'cout << temp->data << " -> "; // ' + llList[i], 'output');
+    termLog('ll-terminal', 'temp = temp->next;', '');
+    await delay(600);
+  }
+  termLog('ll-terminal', 'cout << "NULL";', '');
+  termLog('ll-terminal', 'Traversal complete: ' + llList.join(' -> ') + ' -> NULL', 'success');
+  llRenderCanvas();
+}
+
+function llReset() {
+  llList = [];
+  llRenderCanvas();
+  termClear('ll-terminal');
+  termLog('ll-terminal', 'Linked list reset.', 'info');
+}
+
+/* ================================================================
+   BST VISUALIZER
+   ================================================================ */
+function BSTVizNode(val) { this.val = val; this.left = null; this.right = null; }
+var bstRoot = null;
+
+function bstInsertNode(root, val) {
+  if (!root) return new BSTVizNode(val);
+  if (val < root.val) root.left = bstInsertNode(root.left, val);
+  else if (val > root.val) root.right = bstInsertNode(root.right, val);
+  return root;
+}
+
+function bstGetVal() {
+  var v = document.getElementById('bst-value');
+  var val = v ? v.value.trim() : '';
+  if (val === '') { showToast('Enter a value.', 'warning'); return null; }
+  return parseInt(val, 10);
+}
+
+function bstFindNode(root, val) {
+  if (!root) return false;
+  if (root.val === val) return true;
+  return val < root.val ? bstFindNode(root.left, val) : bstFindNode(root.right, val);
+}
+
+function bstRenderNodeEl(node, parent, highlighted, highlightClass) {
+  if (!node) return;
+  var wrap = document.createElement('div');
+  wrap.className = 'bst-node-wrap';
+  var connector = document.createElement('div');
+  connector.className = 'bst-connector';
+  wrap.appendChild(connector);
+  var nodeEl = document.createElement('div');
+  nodeEl.className = 'bst-node' + (highlighted.indexOf(node.val) !== -1 ? ' ' + highlightClass : '');
+  nodeEl.innerHTML = '<span class="bst-node-val">' + node.val + '</span>';
+  wrap.appendChild(nodeEl);
+  if (node.left || node.right) {
+    var children = document.createElement('div');
+    children.className = 'bst-children';
+    if (node.left) bstRenderNodeEl(node.left, children, highlighted, highlightClass);
+    if (node.right) bstRenderNodeEl(node.right, children, highlighted, highlightClass);
+    wrap.appendChild(children);
+  }
+  parent.appendChild(wrap);
+}
+
+function bstRenderTree(highlighted, highlightClass) {
+  if (!highlighted) highlighted = [];
+  if (!highlightClass) highlightClass = 'active-node';
+  var canvas = document.getElementById('bst-canvas');
+  if (!canvas) return;
+  if (!bstRoot) {
+    canvas.innerHTML = '<div class="viz-empty"><i class="fas fa-sitemap"></i><br/>BST is empty.<br/>Insert values to build the tree.</div>';
+    return;
+  }
+  canvas.innerHTML = '';
+  var container = document.createElement('div');
+  container.className = 'bst-tree-container';
+  canvas.appendChild(container);
+  bstRenderNodeEl(bstRoot, container, highlighted, highlightClass);
+}
+
+function bstInsert() {
+  var val = bstGetVal(); if (val === null) return;
+  if (bstFindNode(bstRoot, val)) {
+    termLog('bst-terminal', 'Value ' + val + ' already exists in BST.', 'warning');
+    showToast(val + ' already exists.', 'warning');
+    return;
+  }
+  termLog('bst-terminal', 'insert(root, ' + val + ');', 'prompt');
+  termLog('bst-terminal', 'if (!root) return new BSTNode(' + val + ');', '');
+  bstRoot = bstInsertNode(bstRoot, val);
+  bstRenderTree([val], 'active-node');
+  termLog('bst-terminal', 'Inserted ' + val + ' into BST.', 'success');
+  document.getElementById('bst-value').value = '';
+  setTimeout(function() { bstRenderTree(); }, 900);
+}
+
+async function bstSearch() {
+  var val = bstGetVal(); if (val === null) return;
+  termLog('bst-terminal', 'Searching for ' + val + '...', 'prompt');
+  var curr = bstRoot;
+  var path = [];
+  while (curr) {
+    path.push(curr.val);
+    bstRenderTree(path.slice(), 'active-node');
+    termLog('bst-terminal', 'node(' + curr.val + ') - ' + (val < curr.val ? 'go left' : val > curr.val ? 'go right' : 'FOUND!'), val === curr.val ? 'success' : 'output');
+    await delay(700);
+    if (curr.val === val) {
+      bstRenderTree([val], 'found-node');
+      termLog('bst-terminal', 'Found ' + val + ' in BST!', 'success');
+      showToast(val + ' found in BST!', 'success');
+      return;
+    }
+    curr = val < curr.val ? curr.left : curr.right;
+  }
+  termLog('bst-terminal', val + ' not found in BST.', 'error');
+  showToast(val + ' not found.', 'error');
+  bstRenderTree();
+}
+
+async function bstInorder() {
+  var result = []; var order = [];
+  function inH(node) { if (!node) return; inH(node.left); result.push(node.val); order.push(node.val); inH(node.right); }
+  inH(bstRoot);
+  termLog('bst-terminal', 'Inorder traversal (Left -> Root -> Right):', 'prompt');
+  for (var i = 0; i < order.length; i++) {
+    bstRenderTree(order.slice(0, i+1), 'traversed-node');
+    termLog('bst-terminal', 'Visit: ' + order[i], 'output');
+    await delay(600);
+  }
+  termLog('bst-terminal', 'Result: [ ' + result.join(', ') + ' ]', 'success');
+  showToast('Inorder: ' + result.join(', '), 'success');
+  setTimeout(function() { bstRenderTree(); }, 1200);
+}
+
+async function bstPreorder() {
+  var result = []; var order = [];
+  function preH(node) { if (!node) return; result.push(node.val); order.push(node.val); preH(node.left); preH(node.right); }
+  preH(bstRoot);
+  termLog('bst-terminal', 'Preorder traversal (Root -> Left -> Right):', 'prompt');
+  for (var i = 0; i < order.length; i++) {
+    bstRenderTree(order.slice(0, i+1), 'traversed-node');
+    termLog('bst-terminal', 'Visit: ' + order[i], 'output');
+    await delay(600);
+  }
+  termLog('bst-terminal', 'Result: [ ' + result.join(', ') + ' ]', 'success');
+  showToast('Preorder: ' + result.join(', '), 'success');
+  setTimeout(function() { bstRenderTree(); }, 1200);
+}
+
+async function bstPostorder() {
+  var result = []; var order = [];
+  function postH(node) { if (!node) return; postH(node.left); postH(node.right); result.push(node.val); order.push(node.val); }
+  postH(bstRoot);
+  termLog('bst-terminal', 'Postorder traversal (Left -> Right -> Root):', 'prompt');
+  for (var i = 0; i < order.length; i++) {
+    bstRenderTree(order.slice(0, i+1), 'traversed-node');
+    termLog('bst-terminal', 'Visit: ' + order[i], 'output');
+    await delay(600);
+  }
+  termLog('bst-terminal', 'Result: [ ' + result.join(', ') + ' ]', 'success');
+  showToast('Postorder: ' + result.join(', '), 'success');
+  setTimeout(function() { bstRenderTree(); }, 1200);
+}
+
+function bstReset() {
+  bstRoot = null;
+  bstRenderTree();
+  termClear('bst-terminal');
+  termLog('bst-terminal', 'BST reset.', 'info');
+}
+
+/* ================================================================
+   SORTING VISUALIZER
+   ================================================================ */
+var sortArr = [];
+var sortRunning = false;
+var sortComparisons = 0;
+var sortSwaps = 0;
+
+function parseSortInput() {
+  var raw = document.getElementById('sort-input').value.trim();
+  if (!raw) { showToast('Enter comma-separated numbers.', 'warning'); return null; }
+  var arr = raw.split(',').map(function(x) { return parseInt(x.trim(), 10); }).filter(function(x) { return !isNaN(x); });
+  if (arr.length < 2) { showToast('Enter at least 2 numbers.', 'warning'); return null; }
+  if (arr.length > 20) { arr = arr.slice(0, 20); }
+  return arr;
+}
+
+function generateRandomSort() {
+  var arr = [];
+  for (var i = 0; i < 10; i++) arr.push(Math.floor(Math.random() * 90) + 10);
+  document.getElementById('sort-input').value = arr.join(',');
+  sortArr = arr.slice();
+  renderSortBars(sortArr, {});
+  termClear('sort-terminal');
+  termLog('sort-terminal', 'Generated: [ ' + arr.join(', ') + ' ]', 'output');
+}
+
+function renderSortBars(arr, states) {
+  if (!states) states = {};
+  var container = document.getElementById('sort-bars-container');
+  if (!container) return;
+  if (!arr || !arr.length) {
+    container.innerHTML = '<div class="viz-empty"><i class="fas fa-sort-amount-up"></i><br/>Enter values and choose an algorithm.</div>';
+    return;
+  }
+  var maxVal = Math.max.apply(null, arr);
+  container.innerHTML = '';
+  for (var i = 0; i < arr.length; i++) {
+    var wrap = document.createElement('div');
+    wrap.className = 'sort-bar-wrap';
+    var bar = document.createElement('div');
+    bar.className = 'sort-bar ' + (states[i] || '');
+    var heightPct = Math.max(8, Math.round((arr[i] / maxVal) * 185));
+    bar.style.height = heightPct + 'px';
+    var lbl = document.createElement('div');
+    lbl.className = 'sort-bar-label';
+    lbl.textContent = arr[i];
+    wrap.appendChild(bar);
+    wrap.appendChild(lbl);
+    container.appendChild(wrap);
+  }
+}
+
+function getSortSpeed() {
+  var s = document.getElementById('sort-speed');
+  return s ? (1050 - parseInt(s.value, 10)) : 400;
+}
+
+function updateSortStats(label) {
+  var el = document.getElementById('sort-stats');
+  if (el) el.textContent = 'Comparisons: ' + sortComparisons + ' | Swaps: ' + sortSwaps;
+  var lbl = document.getElementById('sort-algo-label');
+  if (lbl && label) lbl.textContent = label;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var sp = document.getElementById('sort-speed');
+  var sl = document.getElementById('sort-speed-label');
+  if (sp && sl) { sp.addEventListener('input', function() { sl.textContent = sp.value + 'ms'; }); }
+});
+
+async function startBubbleSort() {
+  var arr = parseSortInput(); if (!arr) return;
+  if (sortRunning) { showToast('Sorting in progress!', 'warning'); return; }
+  sortRunning = true; sortComparisons = 0; sortSwaps = 0;
+  sortArr = arr.slice();
+  termClear('sort-terminal');
+  termLog('sort-terminal', 'Bubble Sort: [ ' + arr.join(', ') + ' ]', 'prompt');
+  var n = sortArr.length;
+  for (var i = 0; i < n - 1; i++) {
+    for (var j = 0; j < n - i - 1; j++) {
+      sortComparisons++;
+      var states = {};
+      states[j] = 'comparing'; states[j+1] = 'comparing';
+      for (var ks = n-1; ks >= n-i; ks--) states[ks] = 'sorted';
+      renderSortBars(sortArr, states); updateSortStats('Bubble Sort');
+      await delay(getSortSpeed());
+      if (sortArr[j] > sortArr[j+1]) {
+        var tmp = sortArr[j]; sortArr[j] = sortArr[j+1]; sortArr[j+1] = tmp;
+        sortSwaps++;
+        var s2 = {}; s2[j] = 'swapping'; s2[j+1] = 'swapping';
+        for (var ks2 = n-1; ks2 >= n-i; ks2--) s2[ks2] = 'sorted';
+        renderSortBars(sortArr, s2);
+        termLog('sort-terminal', 'Swap arr[' + j + ']=' + sortArr[j] + ' <-> arr[' + (j+1) + ']=' + sortArr[j+1], 'output');
+        updateSortStats('Bubble Sort'); await delay(getSortSpeed());
+      }
+    }
+  }
+  var allS = {}; for (var k = 0; k < n; k++) allS[k] = 'sorted';
+  renderSortBars(sortArr, allS);
+  termLog('sort-terminal', 'Sorted: [ ' + sortArr.join(', ') + ' ]', 'success');
+  termLog('sort-terminal', 'Comparisons: ' + sortComparisons + ' | Swaps: ' + sortSwaps, 'info');
+  sortRunning = false;
+}
+
+async function startSelectionSort() {
+  var arr = parseSortInput(); if (!arr) return;
+  if (sortRunning) { showToast('Sorting in progress!', 'warning'); return; }
+  sortRunning = true; sortComparisons = 0; sortSwaps = 0;
+  sortArr = arr.slice();
+  termClear('sort-terminal');
+  termLog('sort-terminal', 'Selection Sort: [ ' + arr.join(', ') + ' ]', 'prompt');
+  var n = sortArr.length;
+  for (var i = 0; i < n - 1; i++) {
+    var minIdx = i;
+    var states = {};
+    for (var ks = 0; ks < i; ks++) states[ks] = 'sorted';
+    states[minIdx] = 'min-bar';
+    for (var j = i + 1; j < n; j++) {
+      sortComparisons++;
+      states[j] = 'comparing';
+      renderSortBars(sortArr, states); updateSortStats('Selection Sort');
+      await delay(getSortSpeed());
+      delete states[j];
+      if (sortArr[j] < sortArr[minIdx]) {
+        if (minIdx !== i) delete states[minIdx];
+        minIdx = j; states[minIdx] = 'min-bar';
+        renderSortBars(sortArr, states);
+      }
+    }
+    if (minIdx !== i) {
+      var tmp = sortArr[i]; sortArr[i] = sortArr[minIdx]; sortArr[minIdx] = tmp;
+      sortSwaps++;
+      termLog('sort-terminal', 'Swap arr[' + i + ']=' + sortArr[i] + ' <-> arr[' + minIdx + ']=' + sortArr[minIdx], 'output');
+    }
+    states[i] = 'sorted'; delete states[minIdx];
+    renderSortBars(sortArr, states); updateSortStats('Selection Sort');
+    await delay(getSortSpeed());
+  }
+  var allS = {}; for (var k = 0; k < n; k++) allS[k] = 'sorted';
+  renderSortBars(sortArr, allS);
+  termLog('sort-terminal', 'Sorted: [ ' + sortArr.join(', ') + ' ]', 'success');
+  termLog('sort-terminal', 'Comparisons: ' + sortComparisons + ' | Swaps: ' + sortSwaps, 'info');
+  sortRunning = false;
+}
+
+async function startInsertionSort() {
+  var arr = parseSortInput(); if (!arr) return;
+  if (sortRunning) { showToast('Sorting in progress!', 'warning'); return; }
+  sortRunning = true; sortComparisons = 0; sortSwaps = 0;
+  sortArr = arr.slice();
+  termClear('sort-terminal');
+  termLog('sort-terminal', 'Insertion Sort: [ ' + arr.join(', ') + ' ]', 'prompt');
+  var n = sortArr.length;
+  var states = {}; states[0] = 'sorted';
+  renderSortBars(sortArr, states); await delay(getSortSpeed());
+  for (var i = 1; i < n; i++) {
+    var key = sortArr[i]; var j = i - 1;
+    states[i] = 'comparing';
+    renderSortBars(sortArr, states);
+    termLog('sort-terminal', 'key = arr[' + i + '] = ' + key, 'output');
+    await delay(getSortSpeed());
+    while (j >= 0 && sortArr[j] > key) {
+      sortComparisons++; sortSwaps++;
+      sortArr[j+1] = sortArr[j];
+      states[j] = 'swapping'; states[j+1] = 'swapping';
+      renderSortBars(sortArr, states); updateSortStats('Insertion Sort');
+      await delay(getSortSpeed());
+      delete states[j]; delete states[j+1];
+      j--;
+    }
+    sortArr[j+1] = key;
+    for (var k = 0; k <= i; k++) states[k] = 'sorted';
+    renderSortBars(sortArr, states); await delay(getSortSpeed());
+  }
+  var allS = {}; for (var k2 = 0; k2 < n; k2++) allS[k2] = 'sorted';
+  renderSortBars(sortArr, allS);
+  termLog('sort-terminal', 'Sorted: [ ' + sortArr.join(', ') + ' ]', 'success');
+  termLog('sort-terminal', 'Comparisons: ' + sortComparisons + ' | Swaps: ' + sortSwaps, 'info');
+  sortRunning = false;
+}
+
+function resetSort() {
+  sortRunning = false; sortArr = [];
+  var container = document.getElementById('sort-bars-container');
+  if (container) container.innerHTML = '<div class="viz-empty"><i class="fas fa-sort-amount-up"></i><br/>Enter values and choose an algorithm.</div>';
+  document.getElementById('sort-input').value = '';
+  termClear('sort-terminal');
+}
+
+/* ================================================================
+   STACK & QUEUE VISUALIZER
+   ================================================================ */
+var sqMode = 'stack';
+var sqData = [];
+
+function switchSQTab(mode) {
+  sqMode = mode;
+  sqData = [];
+  document.getElementById('sq-stack-btn').classList.toggle('active', mode === 'stack');
+  document.getElementById('sq-queue-btn').classList.toggle('active', mode === 'queue');
+  document.getElementById('sq-push-label').textContent = mode === 'stack' ? 'Push' : 'Enqueue';
+  document.getElementById('sq-pop-label').textContent  = mode === 'stack' ? 'Pop'  : 'Dequeue';
+  sqRenderStructure();
+  termClear('sq-terminal');
+  termLog('sq-terminal', 'Switched to ' + (mode === 'stack' ? 'Stack (LIFO)' : 'Queue (FIFO)') + '.', 'info');
+}
+
+function sqRenderStructure(highlightIdx, hlClass) {
+  if (highlightIdx === undefined) highlightIdx = -1;
+  if (!hlClass) hlClass = '';
+  var struct = document.getElementById('sq-structure');
+  var labels = document.getElementById('sq-labels');
+  if (!struct) return;
+  if (sqData.length === 0) {
+    struct.className = 'sq-structure';
+    struct.innerHTML = '<div class="viz-empty"><i class="fas fa-layer-group"></i><br/>Structure is empty.<br/>Push/Enqueue a value.</div>';
+    if (labels) labels.innerHTML = '';
+    return;
+  }
+  struct.className = 'sq-structure ' + (sqMode === 'stack' ? 'stack-mode' : 'queue-mode');
+  struct.innerHTML = '';
+  for (var i = 0; i < sqData.length; i++) {
+    var item = document.createElement('div');
+    item.className = 'sq-item' + (i === highlightIdx ? ' ' + hlClass : '');
+    item.textContent = sqData[i];
+    struct.appendChild(item);
+  }
+  if (labels) {
+    labels.innerHTML = sqMode === 'stack'
+      ? '<span>TOP: ' + sqData[sqData.length-1] + '</span>'
+      : '<span>FRONT: ' + sqData[0] + '</span><span>REAR: ' + sqData[sqData.length-1] + '</span>';
+  }
+}
+
+function sqPush() {
+  var v = document.getElementById('sq-value');
+  var val = v ? v.value.trim() : '';
+  if (!val) { showToast('Enter a value.', 'warning'); return; }
+  sqData.push(val);
+  termLog('sq-terminal', sqMode === 'stack' ? 'st.push(' + val + ');' : 'q.push(' + val + ');', '');
+  termLog('sq-terminal', (sqMode === 'stack' ? 'Pushed' : 'Enqueued') + ' ' + val + '. Size: ' + sqData.length, 'success');
+  sqRenderStructure(sqData.length - 1, 'highlight-item');
+  v.value = '';
+  setTimeout(function() { sqRenderStructure(); }, 700);
+}
+
+function sqPop() {
+  if (sqData.length === 0) { showToast('Structure is empty!', 'error'); return; }
+  var idx = sqMode === 'stack' ? sqData.length - 1 : 0;
+  var val = sqData[idx];
+  sqRenderStructure(idx, 'remove-item');
+  termLog('sq-terminal', sqMode === 'stack' ? 'st.pop(); // Removed top = ' + val : 'q.pop(); // Removed front = ' + val, '');
+  termLog('sq-terminal', (sqMode === 'stack' ? 'Popped' : 'Dequeued') + ' ' + val + '. Size: ' + (sqData.length-1), 'success');
+  setTimeout(function() {
+    if (sqMode === 'stack') sqData.pop(); else sqData.shift();
+    sqRenderStructure();
+  }, 400);
+}
+
+function sqPeek() {
+  if (sqData.length === 0) { showToast('Structure is empty!', 'error'); return; }
+  var idx = sqMode === 'stack' ? sqData.length - 1 : 0;
+  var val = sqData[idx];
+  sqRenderStructure(idx, 'highlight-item');
+  termLog('sq-terminal', sqMode === 'stack' ? 'st.top(); // = ' + val : 'q.front(); // = ' + val, '');
+  termLog('sq-terminal', (sqMode === 'stack' ? 'Top' : 'Front') + ' element: ' + val, 'output');
+  showToast((sqMode === 'stack' ? 'Top' : 'Front') + ': ' + val, 'success');
+  setTimeout(function() { sqRenderStructure(); }, 800);
+}
+
+function sqReset() {
+  sqData = [];
+  sqRenderStructure();
+  termClear('sq-terminal');
+  termLog('sq-terminal', (sqMode === 'stack' ? 'Stack' : 'Queue') + ' reset.', 'info');
+}

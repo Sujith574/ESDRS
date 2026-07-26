@@ -50,6 +50,7 @@
       <li><a href="#records" class="nav-link" data-section="records"><i class="fas fa-book"></i> Records</a></li>
       <li><a href="#employees" class="nav-link" data-section="employees"><i class="fas fa-users"></i> Employees</a></li>
       <li><a href="#oop" class="nav-link" data-section="oop"><i class="fas fa-code"></i> OOP</a></li>
+      <li><a href="#cpp-dsa" class="nav-link" data-section="cpp-dsa"><i class="fas fa-laptop-code"></i> C++ &amp; DSA</a></li>
       <li><a href="#viva" class="nav-link" data-section="viva"><i class="fas fa-question-circle"></i> Viva</a></li>
       <li><a href="#contact" class="nav-link" data-section="contact"><i class="fas fa-envelope"></i> Contact</a></li>
     </ul>
@@ -1002,6 +1003,290 @@ class DevRecord {
       </div>
     </section>
 
+    <!-- ===================== C++ & DSA VISUALIZER ===================== -->
+    <section id="cpp-dsa" class="section cpp-dsa-section">
+      <div class="section-header animate-fade-in">
+        <span class="section-tag"><i class="fas fa-laptop-code"></i> C++ &amp; DSA</span>
+        <h2 class="section-title">C++ &amp; DSA Visualizer</h2>
+        <p class="section-sub">Interactive visualizations of Data Structures and Algorithms with simulated C++ code</p>
+      </div>
+
+      <!-- DSA Module Tabs -->
+      <div class="dsa-tabs animate-fade-in">
+        <button class="dsa-tab active" onclick="switchDSATab('linked-list')" id="tab-linked-list">
+          <i class="fas fa-link"></i> Linked List
+        </button>
+        <button class="dsa-tab" onclick="switchDSATab('bst')" id="tab-bst">
+          <i class="fas fa-sitemap"></i> BST
+        </button>
+        <button class="dsa-tab" onclick="switchDSATab('sorting')" id="tab-sorting">
+          <i class="fas fa-sort-amount-up"></i> Sorting
+        </button>
+        <button class="dsa-tab" onclick="switchDSATab('stack-queue')" id="tab-stack-queue">
+          <i class="fas fa-layer-group"></i> Stack &amp; Queue
+        </button>
+      </div>
+
+      <!-- ===== LINKED LIST MODULE ===== -->
+      <div class="dsa-module" id="module-linked-list">
+        <div class="dsa-layout">
+          <div class="dsa-left">
+            <div class="dsa-controls">
+              <h3 class="dsa-ctrl-title"><i class="fas fa-link"></i> Singly Linked List</h3>
+              <div class="dsa-input-row">
+                <input type="number" id="ll-value" placeholder="Enter value (e.g. 42)" class="dsa-input" />
+              </div>
+              <div class="dsa-btn-group">
+                <button class="btn btn-primary btn-sm" onclick="llInsertFront()"><i class="fas fa-arrow-left"></i> Insert Front</button>
+                <button class="btn btn-primary btn-sm" onclick="llInsertEnd()"><i class="fas fa-arrow-right"></i> Insert End</button>
+                <button class="btn btn-outline btn-sm" onclick="llDelete()"><i class="fas fa-trash"></i> Delete Node</button>
+                <button class="btn btn-outline btn-sm" onclick="llSearch()"><i class="fas fa-search"></i> Search</button>
+                <button class="btn btn-ghost btn-sm" onclick="llTraverse()"><i class="fas fa-walking"></i> Traverse</button>
+                <button class="btn btn-ghost btn-sm" onclick="llReset()"><i class="fas fa-redo"></i> Reset</button>
+              </div>
+            </div>
+            <!-- C++ Code Viewer -->
+            <div class="cpp-code-viewer" id="ll-code-viewer">
+              <div class="code-header"><i class="fas fa-file-code"></i> C++ Implementation</div>
+              <pre class="cpp-code" id="ll-cpp-code"><code><span class="cpp-kw">struct</span> <span class="cpp-type">Node</span> {
+  <span class="cpp-type">int</span> data;
+  <span class="cpp-type">Node</span>* next;
+  <span class="cpp-fn">Node</span>(<span class="cpp-type">int</span> val) : data(val), next(<span class="cpp-kw">nullptr</span>) {}
+};
+
+<span class="cpp-kw">class</span> <span class="cpp-type">LinkedList</span> {
+  <span class="cpp-type">Node</span>* head = <span class="cpp-kw">nullptr</span>;
+<span class="cpp-kw">public</span>:
+  <span class="cpp-kw">void</span> <span class="cpp-fn">insertFront</span>(<span class="cpp-type">int</span> val) {
+    <span class="cpp-type">Node</span>* node = <span class="cpp-kw">new</span> <span class="cpp-fn">Node</span>(val);
+    node-&gt;next = head;
+    head = node;
+  }
+  <span class="cpp-kw">void</span> <span class="cpp-fn">insertEnd</span>(<span class="cpp-type">int</span> val) {
+    <span class="cpp-type">Node</span>* node = <span class="cpp-kw">new</span> <span class="cpp-fn">Node</span>(val);
+    <span class="cpp-kw">if</span> (!head) { head = node; <span class="cpp-kw">return</span>; }
+    <span class="cpp-type">Node</span>* temp = head;
+    <span class="cpp-kw">while</span> (temp-&gt;next) temp = temp-&gt;next;
+    temp-&gt;next = node;
+  }
+  <span class="cpp-kw">void</span> <span class="cpp-fn">traverse</span>() {
+    <span class="cpp-type">Node</span>* temp = head;
+    <span class="cpp-kw">while</span> (temp) {
+      cout &lt;&lt; temp-&gt;data &lt;&lt; <span class="cpp-str">&quot; -&gt; &quot;</span>;
+      temp = temp-&gt;next;
+    }
+    cout &lt;&lt; <span class="cpp-str">&quot;NULL&quot;</span> &lt;&lt; endl;
+  }
+};</code></pre>
+            </div>
+          </div>
+          <div class="dsa-right">
+            <!-- Visualizer -->
+            <div class="dsa-visualizer" id="ll-visualizer">
+              <div class="viz-canvas" id="ll-canvas">
+                <div class="viz-empty"><i class="fas fa-link"></i><br/>Linked list is empty.<br/>Insert a value to begin.</div>
+              </div>
+            </div>
+            <!-- Terminal -->
+            <div class="dsa-terminal">
+              <div class="terminal-header"><i class="fas fa-terminal"></i> C++ Console Output</div>
+              <div class="terminal-body" id="ll-terminal">
+                <div class="term-line term-info">// Linked List initialized. Ready for operations.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== BST MODULE ===== -->
+      <div class="dsa-module" id="module-bst" style="display:none;">
+        <div class="dsa-layout">
+          <div class="dsa-left">
+            <div class="dsa-controls">
+              <h3 class="dsa-ctrl-title"><i class="fas fa-sitemap"></i> Binary Search Tree</h3>
+              <div class="dsa-input-row">
+                <input type="number" id="bst-value" placeholder="Enter value (e.g. 50)" class="dsa-input" />
+              </div>
+              <div class="dsa-btn-group">
+                <button class="btn btn-primary btn-sm" onclick="bstInsert()"><i class="fas fa-plus"></i> Insert</button>
+                <button class="btn btn-outline btn-sm" onclick="bstSearch()"><i class="fas fa-search"></i> Search</button>
+                <button class="btn btn-outline btn-sm" onclick="bstInorder()"><i class="fas fa-arrow-right"></i> Inorder</button>
+                <button class="btn btn-outline btn-sm" onclick="bstPreorder()"><i class="fas fa-arrow-up"></i> Preorder</button>
+                <button class="btn btn-outline btn-sm" onclick="bstPostorder()"><i class="fas fa-arrow-down"></i> Postorder</button>
+                <button class="btn btn-ghost btn-sm" onclick="bstReset()"><i class="fas fa-redo"></i> Reset</button>
+              </div>
+            </div>
+            <div class="cpp-code-viewer" id="bst-code-viewer">
+              <div class="code-header"><i class="fas fa-file-code"></i> C++ Implementation</div>
+              <pre class="cpp-code" id="bst-cpp-code"><code><span class="cpp-kw">struct</span> <span class="cpp-type">BSTNode</span> {
+  <span class="cpp-type">int</span> val;
+  <span class="cpp-type">BSTNode</span> *left, *right;
+  <span class="cpp-fn">BSTNode</span>(<span class="cpp-type">int</span> v):val(v),left(<span class="cpp-kw">nullptr</span>),right(<span class="cpp-kw">nullptr</span>){}
+};
+
+<span class="cpp-type">BSTNode</span>* <span class="cpp-fn">insert</span>(<span class="cpp-type">BSTNode</span>* root, <span class="cpp-type">int</span> val) {
+  <span class="cpp-kw">if</span> (!root) <span class="cpp-kw">return new</span> <span class="cpp-fn">BSTNode</span>(val);
+  <span class="cpp-kw">if</span> (val &lt; root-&gt;val)
+    root-&gt;left = <span class="cpp-fn">insert</span>(root-&gt;left, val);
+  <span class="cpp-kw">else</span>
+    root-&gt;right = <span class="cpp-fn">insert</span>(root-&gt;right, val);
+  <span class="cpp-kw">return</span> root;
+}
+
+<span class="cpp-kw">void</span> <span class="cpp-fn">inorder</span>(<span class="cpp-type">BSTNode</span>* root) {
+  <span class="cpp-kw">if</span> (!root) <span class="cpp-kw">return</span>;
+  <span class="cpp-fn">inorder</span>(root-&gt;left);
+  cout &lt;&lt; root-&gt;val &lt;&lt; <span class="cpp-str">&quot; &quot;</span>;
+  <span class="cpp-fn">inorder</span>(root-&gt;right);
+}</code></pre>
+            </div>
+          </div>
+          <div class="dsa-right">
+            <div class="dsa-visualizer">
+              <div class="viz-canvas bst-canvas" id="bst-canvas">
+                <div class="viz-empty"><i class="fas fa-sitemap"></i><br/>BST is empty.<br/>Insert values to build the tree.</div>
+              </div>
+            </div>
+            <div class="dsa-terminal">
+              <div class="terminal-header"><i class="fas fa-terminal"></i> C++ Console Output</div>
+              <div class="terminal-body" id="bst-terminal">
+                <div class="term-line term-info">// BST initialized. Ready for operations.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SORTING MODULE ===== -->
+      <div class="dsa-module" id="module-sorting" style="display:none;">
+        <div class="dsa-layout">
+          <div class="dsa-left">
+            <div class="dsa-controls">
+              <h3 class="dsa-ctrl-title"><i class="fas fa-sort-amount-up"></i> Sorting Algorithms</h3>
+              <div class="dsa-input-row">
+                <input type="text" id="sort-input" placeholder="e.g. 64,34,25,12,22,11,90" class="dsa-input" />
+              </div>
+              <div class="dsa-btn-group">
+                <button class="btn btn-primary btn-sm" onclick="startBubbleSort()"><i class="fas fa-circle-notch"></i> Bubble Sort</button>
+                <button class="btn btn-primary btn-sm" onclick="startSelectionSort()"><i class="fas fa-hand-pointer"></i> Selection Sort</button>
+                <button class="btn btn-primary btn-sm" onclick="startInsertionSort()"><i class="fas fa-sign-in-alt"></i> Insertion Sort</button>
+                <button class="btn btn-outline btn-sm" onclick="generateRandomSort()"><i class="fas fa-random"></i> Random Array</button>
+                <button class="btn btn-ghost btn-sm" onclick="resetSort()"><i class="fas fa-redo"></i> Reset</button>
+              </div>
+              <div class="sort-speed-ctrl">
+                <label><i class="fas fa-tachometer-alt"></i> Speed:</label>
+                <input type="range" id="sort-speed" min="50" max="1000" value="400" step="50" style="width:120px;" />
+                <span id="sort-speed-label">400ms</span>
+              </div>
+            </div>
+            <div class="cpp-code-viewer">
+              <div class="code-header"><i class="fas fa-file-code"></i> C++ Implementation</div>
+              <pre class="cpp-code" id="sort-cpp-code"><code id="sort-cpp-display"><span class="cpp-kw">void</span> <span class="cpp-fn">bubbleSort</span>(<span class="cpp-type">int</span> arr[], <span class="cpp-type">int</span> n) {
+  <span class="cpp-kw">for</span> (<span class="cpp-type">int</span> i = 0; i &lt; n-1; i++) {
+    <span class="cpp-kw">for</span> (<span class="cpp-type">int</span> j = 0; j &lt; n-i-1; j++) {
+      <span class="cpp-kw">if</span> (arr[j] &gt; arr[j+1]) {
+        swap(arr[j], arr[j+1]);
+      }
+    }
+  }
+}
+
+<span class="cpp-kw">void</span> <span class="cpp-fn">selectionSort</span>(<span class="cpp-type">int</span> arr[], <span class="cpp-type">int</span> n) {
+  <span class="cpp-kw">for</span> (<span class="cpp-type">int</span> i = 0; i &lt; n-1; i++) {
+    <span class="cpp-type">int</span> minIdx = i;
+    <span class="cpp-kw">for</span> (<span class="cpp-type">int</span> j = i+1; j &lt; n; j++)
+      <span class="cpp-kw">if</span> (arr[j] &lt; arr[minIdx]) minIdx = j;
+    swap(arr[i], arr[minIdx]);
+  }
+}</code></pre>
+            </div>
+          </div>
+          <div class="dsa-right">
+            <div class="dsa-visualizer sort-viz">
+              <div class="sort-info-bar" id="sort-info-bar">
+                <span id="sort-algo-label">Select an algorithm to begin</span>
+                <span class="sort-stats" id="sort-stats"></span>
+              </div>
+              <div class="sort-bars-container" id="sort-bars-container">
+                <div class="viz-empty"><i class="fas fa-sort-amount-up"></i><br/>Enter values and choose an algorithm.</div>
+              </div>
+            </div>
+            <div class="dsa-terminal">
+              <div class="terminal-header"><i class="fas fa-terminal"></i> C++ Console Output</div>
+              <div class="terminal-body" id="sort-terminal">
+                <div class="term-line term-info">// Sorting visualizer ready. Enter values and pick an algorithm.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== STACK & QUEUE MODULE ===== -->
+      <div class="dsa-module" id="module-stack-queue" style="display:none;">
+        <div class="dsa-layout">
+          <div class="dsa-left">
+            <div class="dsa-controls">
+              <h3 class="dsa-ctrl-title"><i class="fas fa-layer-group"></i> Stack &amp; Queue</h3>
+              <div class="sq-tabs">
+                <button class="sq-tab-btn active" id="sq-stack-btn" onclick="switchSQTab('stack')">Stack (LIFO)</button>
+                <button class="sq-tab-btn" id="sq-queue-btn" onclick="switchSQTab('queue')">Queue (FIFO)</button>
+              </div>
+              <div class="dsa-input-row">
+                <input type="text" id="sq-value" placeholder="Enter value" class="dsa-input" />
+              </div>
+              <div class="dsa-btn-group">
+                <button class="btn btn-primary btn-sm" id="sq-push-btn" onclick="sqPush()"><i class="fas fa-plus"></i> <span id="sq-push-label">Push</span></button>
+                <button class="btn btn-outline btn-sm" id="sq-pop-btn" onclick="sqPop()"><i class="fas fa-minus"></i> <span id="sq-pop-label">Pop</span></button>
+                <button class="btn btn-outline btn-sm" onclick="sqPeek()"><i class="fas fa-eye"></i> Peek/Front</button>
+                <button class="btn btn-ghost btn-sm" onclick="sqReset()"><i class="fas fa-redo"></i> Reset</button>
+              </div>
+            </div>
+            <div class="cpp-code-viewer">
+              <div class="code-header"><i class="fas fa-file-code"></i> C++ Implementation</div>
+              <pre class="cpp-code" id="sq-cpp-code"><code id="sq-cpp-display"><span class="cpp-comment">// Stack using STL</span>
+<span class="cpp-kw">#include</span> <span class="cpp-str">&lt;stack&gt;</span>
+<span class="cpp-type">stack</span>&lt;<span class="cpp-type">int</span>&gt; st;
+
+<span class="cpp-comment">// Push</span>
+st.<span class="cpp-fn">push</span>(10);
+<span class="cpp-comment">// Pop</span>
+st.<span class="cpp-fn">pop</span>();
+<span class="cpp-comment">// Top/Peek</span>
+<span class="cpp-type">int</span> top = st.<span class="cpp-fn">top</span>();
+
+<span class="cpp-comment">// Queue using STL</span>
+<span class="cpp-kw">#include</span> <span class="cpp-str">&lt;queue&gt;</span>
+<span class="cpp-type">queue</span>&lt;<span class="cpp-type">int</span>&gt; q;
+
+<span class="cpp-comment">// Enqueue</span>
+q.<span class="cpp-fn">push</span>(10);
+<span class="cpp-comment">// Dequeue</span>
+q.<span class="cpp-fn">pop</span>();
+<span class="cpp-comment">// Front</span>
+<span class="cpp-type">int</span> front = q.<span class="cpp-fn">front</span>();</code></pre>
+            </div>
+          </div>
+          <div class="dsa-right">
+            <div class="dsa-visualizer sq-viz">
+              <div class="sq-display" id="sq-display">
+                <div class="sq-structure" id="sq-structure">
+                  <div class="viz-empty"><i class="fas fa-layer-group"></i><br/>Structure is empty.<br/>Push/Enqueue a value.</div>
+                </div>
+                <div class="sq-labels" id="sq-labels"></div>
+              </div>
+            </div>
+            <div class="dsa-terminal">
+              <div class="terminal-header"><i class="fas fa-terminal"></i> C++ Console Output</div>
+              <div class="terminal-body" id="sq-terminal">
+                <div class="term-line term-info">// Stack &amp; Queue visualizer ready.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
   </main><!-- /main -->
 
   <!-- ===================== FOOTER ===================== -->
@@ -1021,6 +1306,7 @@ class DevRecord {
       <a href="#addEmployee">Add Employee</a>
       <a href="#employees">Employees</a>
       <a href="#oop">OOP</a>
+      <a href="#cpp-dsa">C++ &amp; DSA</a>
       <a href="#viva">Viva</a>
     </div>
     <div class="footer-bottom">
